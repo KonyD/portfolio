@@ -1,0 +1,78 @@
+---
+interface TechItem {
+    name: string;
+    icon: string;
+}
+
+const techStack = {
+    go: {
+        name: "Go",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg",
+    },
+    nodejs: {
+        name: "Node.js",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original-wordmark.svg",
+    },
+    godot: {
+        name: "Godot",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/godot/godot-original-wordmark.svg",
+    },
+    javascript: {
+        name: "Javascript",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+    },
+    typescript: {
+        name: "TypeScript",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+    },
+    html5: {
+        name: "HTML5",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original-wordmark.svg",
+    },
+    css3: {
+        name: "CSS3",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original-wordmark.svg",
+    },
+    mongodb: {
+        name: "MongoDB",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original-wordmark.svg",
+    },
+    nextjs: {
+        name: "Next.js",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+    },
+    react: {
+        name: "React",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+    },
+    tailwind: {
+        name: "Tailwind",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+    },
+    python: {
+        name: "Python",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+    },
+    git: {
+        name: "Git",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
+    },
+} satisfies Record<string, TechItem>;
+---
+
+<div class="mt-12">
+    <h2 class="font-extrabold text-lg text-slate-800 drop-shadow-sm mb-6 items-center gap-3">
+        Tech Stack
+    </h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+        {Object.values(techStack).map((tech) => (
+            <div class="group flex items-center justify-center p-6 bg-gradient-to-b from-white/80 to-white/30 rounded-3xl border-2 border-white/90 shadow-[0_4px_10px_rgba(0,0,0,0.03),inset_0_2px_5px_rgba(255,255,255,1)] hover:shadow-[0_10px_25px_rgba(0,0,0,0.1)] hover:-translate-y-2 transition-all duration-300">
+                <img
+                    class="h-16 w-16 object-contain group-hover:scale-110 group-hover:drop-shadow-md transition-all duration-300"
+                    src={tech.icon}
+                    alt={tech.name}
+                />
+            </div>
+        ))}
+    </div>
+</div>

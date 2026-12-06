@@ -1,0 +1,272 @@
+---
+import RepoLayout from "../../../layouts/RepoLayout.astro";
+import CopyCommandSection from "../../../components/CopyCommandSection.astro";
+---
+
+<RepoLayout repoName="chip8-emulator">
+    <div class="clearfix">
+        <div class="not-prose grid grid-cols-2 sm:grid-cols-1 gap-3 sm:float-right sm:w-64 sm:ml-6 mb-4">
+            <img
+                src="../../public/brix.png"
+                alt="CHIP-8 Brix gameplay screenshot"
+                class="w-full rounded-lg border border-slate-200 shadow-md object-cover"
+            />
+            <img
+                src="../../public/ufo.png"
+                alt="CHIP-8 UFO gameplay screenshot"
+                class="w-full rounded-lg border border-slate-200 shadow-md object-cover"
+            />
+        </div>
+
+        <p class="mt-0">
+            A CHIP‑8 emulator written in Go, using SDL3 for graphics, input, and
+            audio. I built it to learn emulation development. Any feedback is
+            greatly appreciated.
+        </p>
+
+        <h2>Quick Start</h2>
+        <h3>Prerequisites</h3>
+        <ol>
+            <li>Go (tested with 1.23.1)</li>
+            <li>SDL3 runtime</li>
+            <li>
+                <a
+                    href="https://github.com/jupiterrider/purego-sdl3/sdl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    SDL 3 Go Binding
+                </a>
+            </li>
+        </ol>
+
+        <h3>Build &amp; Run</h3>
+        <p class="mb-1">Clone the repository:</p>
+        <CopyCommandSection command="git clone https://github.com/KonyD/chip8-emulator.git && cd chip8-emulator" />
+
+        <p class="mt-4 mb-1">Run a ROM directly:</p>
+        <CopyCommandSection command='go run . name="games/UFO [Lutz V, 1992].ch8"' />
+
+        <p class="mt-4 mb-1">Or build a binary and run it:</p>
+        <div class="flex flex-col">
+            <CopyCommandSection command="go build -o chip8" />
+            <CopyCommandSection command='./chip8 name="games/UFO [Lutz V, 1992].ch8"' />
+        </div>
+
+        <p class="mt-3">
+            Place <code>.ch8</code> ROMs under <code>./roms/</code>.
+        </p>
+
+        <!-- Controls Section -->
+        <h2>Controls</h2>
+
+        <div class="not-prose grid grid-cols-1 sm:grid-cols-2 gap-6 my-4 max-w-md">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                    CHIP‑8 Keypad
+                </p>
+                <div class="grid grid-cols-4 gap-1.5 font-mono text-sm font-semibold text-center">
+                    {[
+                        "1",
+                        "2",
+                        "3",
+                        "C",
+                        "4",
+                        "5",
+                        "6",
+                        "D",
+                        "7",
+                        "8",
+                        "9",
+                        "E",
+                        "A",
+                        "0",
+                        "B",
+                        "F",
+                    ].map((key) => (
+                        <div class="py-2 bg-slate-100 border border-slate-300 rounded text-slate-700">
+                            {key}
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                    Mapped Keys
+                </p>
+                <div class="grid grid-cols-4 gap-1.5 font-mono text-sm font-semibold text-center">
+                    {[
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "Q",
+                        "W",
+                        "E",
+                        "R",
+                        "A",
+                        "S",
+                        "D",
+                        "F",
+                        "Z",
+                        "X",
+                        "C",
+                        "V",
+                    ].map((key) => (
+                        <div class="py-2 bg-white border border-slate-300 rounded shadow-2xs text-slate-900">
+                            {key}
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+
+        <h3>Additional Shortcuts</h3>
+        <ul>
+            <li>
+                <kbd>Esc</kbd> — Quit
+            </li>
+            <li>
+                <kbd>Space</kbd> — Pause / Resume
+            </li>
+            <li>
+                <kbd>R</kbd> — Reload current ROM
+            </li>
+            <li>
+                <kbd>O</kbd> — Decrease volume
+            </li>
+            <li>
+                <kbd>P</kbd> — Increase volume
+            </li>
+            <li>
+                <kbd>J</kbd> — Decrease color lerp rate
+            </li>
+            <li>
+                <kbd>K</kbd> — Increase color lerp rate
+            </li>
+        </ul>
+
+        <!-- Configuration Section -->
+        <h2>Configuration</h2>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Type</th>
+                        <th>Default Value</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <code>name</code>
+                        </td>
+                        <td>
+                            <code>string</code>
+                        </td>
+                        <td>
+                            <code>roms/tests/1-chip8-logo.ch8</code>
+                        </td>
+                        <td>
+                            The ROM file to load. Example:{" "}
+                            <code>name="games/Tank.ch8"</code> will load{" "}
+                            <code>roms/games/Tank.ch8</code>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <code>scale</code>
+                        </td>
+                        <td>
+                            <code>uint32</code>
+                        </td>
+                        <td>
+                            <code>10</code>
+                        </td>
+                        <td>
+                            Scales the window size. Each CHIP-8 pixel is drawn
+                            as a <code>scale × scale</code> square.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <code>pixelOutlines</code>
+                        </td>
+                        <td>
+                            <code>bool</code>
+                        </td>
+                        <td>
+                            <code>false</code>
+                        </td>
+                        <td>
+                            If <code>true</code>, draws outlines around pixels
+                            for a grid-like effect.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <code>instsPerSecond</code>
+                        </td>
+                        <td>
+                            <code>uint32</code>
+                        </td>
+                        <td>
+                            <code>500</code>
+                        </td>
+                        <td>
+                            The emulated CPU speed in instructions per second
+                            (like the clock rate / Hz). Higher values = faster
+                            emulation.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <code>colorLerpRate</code>
+                        </td>
+                        <td>
+                            <code>float32</code>
+                        </td>
+                        <td>
+                            <code>0.7</code>
+                        </td>
+                        <td>
+                            Controls how fast colors transition (lerp rate).
+                            Smaller values = slower transitions, larger values =
+                            snappier transitions.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ROMs Used Section -->
+        <h2>ROMs Used</h2>
+        <ul>
+            <li>
+                <strong>Test ROMs:</strong>{" "}
+                <a
+                    href="https://github.com/Timendus/chip8-test-suite"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Timendus/chip8-test-suite
+                </a>
+            </li>
+            <li>
+                <strong>Games:</strong>{" "}
+                <a
+                    href="https://github.com/kripod/chip8-roms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    kripod/chip8-roms
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <p class="mt-10 text-sm text-neutral-500">Last updated: 12.02.2026</p>
+</RepoLayout>

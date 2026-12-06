@@ -1,0 +1,86 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { Star, GitFork } from "@lucide/astro";
+
+interface Props {
+    repoName: string;
+    title?: string;
+}
+
+const { repoName, title } = Astro.props;
+const repoPath = `KonyD/${repoName}`;
+
+const apiResponse = await fetch(`https://api.github.com/repos/${repoPath}`);
+const repoData = await apiResponse.json();
+
+if (repoData.message) {
+    console.error(`[GitHub API Error on ${repoPath}]: ${repoData.message}`);
+}
+
+const displayTitle = title || (repoData.name || repoName).replace(/-/g, " ");
+const description = repoData.description || "";
+const stargazers_count = repoData.stargazers_count ?? 0;
+const forks_count = repoData.forks_count ?? 0;
+const html_url = repoData.html_url || `https://github.com/${repoPath}`;
+const topics = repoData.topics || [];
+---
+
+<BaseLayout title={`${displayTitle} | KonyDev`}>
+    <article>
+        <!-- Repo Header -->
+        <header class="pb-6 mb-8 border-b border-slate-200">
+            <h1 class="text-xl font-bold text-slate-800 capitalize">
+                {displayTitle}
+            </h1>
+
+            {description && (
+                <p class="text-base text-slate-600 leading-relaxed max-w-2xl">
+                    {description}
+                </p>
+            )}
+
+            <!-- Stats & Tags -->
+            <div class="flex flex-wrap items-center gap-2.5 mt-5 mb-6">
+                <span class="inline-flex items-center px-3 py-1 bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold rounded-full gap-1">
+                    <Star class="w-4 h-4" color="#d5db36" />
+                    {stargazers_count}{" "}
+                    {stargazers_count === 1 ? "Star" : "Stars"}
+                </span>
+
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold rounded-full">
+                    <GitFork class="w-4 h-4" />
+                    {forks_count} {forks_count === 1 ? "Fork" : "Forks"}
+                </span>
+
+                {topics.length > 0 && (
+                    <>
+                        <span class="text-slate-300 mx-1">|</span>
+                        {topics.map((topic: string) => (
+                            <span class="px-2.5 py-1 bg-slate-200 text-sky-600 text-xs font-medium rounded-md">
+                                #{topic}
+                            </span>
+                        ))}
+                    </>
+                )}
+            </div>
+
+            <a
+                href={html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-lg font-semibold text-sm text-white bg-orange-600 hover:bg-orange-700 transition-colors inline-flex items-center gap-2"
+            >
+                <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                    alt="GitHub"
+                    class="w-5 h-5"
+                />
+                View on GitHub
+            </a>
+        </header>
+
+        <div class="prose prose-slate max-w-none prose-headings:text-slate-800 prose-code:bg-slate-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none prose-headings:mt-5 prose-headings:mb-2">
+            <slot />
+        </div>
+    </article>
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+import RepoLayout from "../../../layouts/RepoLayout.astro";
+import CopyCommandSection from "../../../components/CopyCommandSection.astro";
+---
+
+<RepoLayout repoName="skribble-clone">
+    <p>
+        A skribble like game built with Go on the backend and React on the
+        frontend
+    </p>
+
+    <h2>Tech Stack</h2>
+    <h3>Frontend</h3>
+    <ul>
+        <li>
+            <strong>Core:</strong> React, TypeScript, React Router DOM
+        </li>
+        <li>
+            <strong>State Management:</strong> Zustand
+        </li>
+        <li>
+            <strong>Styling & UI:</strong> Tailwind CSS, DaisyUI components, and
+            React Icons
+        </li>
+    </ul>
+
+    <h3>Backend</h3>
+    <ul>
+        <li>
+            <strong>Core:</strong> Go
+        </li>
+        <li>
+            <strong>Websockets:</strong> <code>gorilla/websocket</code>
+        </li>
+        <li>
+            <strong>Concurrency:</strong> Goroutines and Channels for
+            broadcasting payloads, <code>sync.Mutex</code> for safe game state
+            management across concurrent client connections.
+        </li>
+    </ul>
+
+    <h2>Getting Started</h2>
+
+    <h3>Prequisites</h3>
+    <ul>
+        <li>Node.js and npm/yarn installed.</li>
+        <li>Go installed (1.18+ recommended).</li>
+    </ul>
+
+    <h3>1. Start the Go Backend</h3>
+    <ol>
+        <li>
+            Navigate to <code>backend</code> directory.
+        </li>
+        <li>
+            Install the Websocket dependency:
+            <br />
+            <CopyCommandSection command="go get github.com/gorilla/websocket" />
+        </li>
+        <li>
+            Run the server:
+            <br />
+            <CopyCommandSection command="go run main.go" />
+            <br />
+            The server will start lsitening on port <code>8080</code>.
+        </li>
+    </ol>
+
+    <h3>2. Start the React Frontend</h3>
+    <ol>
+        <li>
+            Navigate to <code>frontend</code> directory
+        </li>
+        <li>
+            Install dependencies:
+            <br />
+            <CopyCommandSection command="npm install" />
+            <br />
+        </li>
+        <li>
+            Start the development server:
+            <br />
+            <CopyCommandSection command="npm run dev" />
+            <br />
+        </li>
+    </ol>
+</RepoLayout>

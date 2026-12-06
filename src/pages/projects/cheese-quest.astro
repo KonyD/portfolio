@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Cheese Quest">
+    <h1 class="text-xl font-extrabold">
+        Cheese Quest: A game that has no connection to cheese
+    </h1>
+
+    <div class="flex flex-col md:flex-row items-center gap-6 my-6">
+        <p class="flex-1">
+            I first started creating Cheese Quest 1 year ago as just a simple
+            project to learn more about game development using Python and the
+            Pyglet library. However, the more things I added, the more I started
+            to think this could actually be a fun game to play, so I continued
+            developing it. Honestly, in the early stages of development, the
+            protagonist was planned to be a rat searching for a rare cheese. But
+            after 2 months, I scrapped that idea.
+        </p>
+        <img
+            src="../../../public/G2gFF7.png"
+            alt="screenshot"
+            class="w-full md:w-80
+            shadow-md
+            object-cover"
+        />
+    </div>
+
+    <h2 class="text-lg font-extrabold mb-4">How to play?</h2>
+    <p>
+        Gameplay is quite simple. To attack enemies, you just have to bump into
+        them. You can open the inventory with E, pick up items by pressing W,
+        and use a selected item by pressing Enter. Dungeons are completely
+        random, and you can only progress to the next floor after killing all
+        the enemies on the current one. After every dungeon floor, there are
+        subfloors (currently, only the shop floor is implemented). On the shop
+        floor, you can buy items from the merchant or take one free item from
+        the room on your right. In the left room, there are stairs that lead to
+        the next dungeon floor. Currently, the game has no ending, but that
+        might change :)
+    </p>
+
+    <h2 class="text-lg font-extrabold mb-4 mt-4">Where to play?</h2>
+    <p class="mb-4">
+        The game is still in an early stage, but a demo is available on itch.io
+        for Windows, Mac, and Linux! Also, the game is currently being remade in
+        the Godot Engine for its ease of use, portability to other platforms,
+        and great community support. Stay tuned for the latest releases!
+    </p>
+    <iframe
+        frameborder="0"
+        src="https://itch.io/embed/4969391"
+        width="552"
+        height="167"
+    ><a href="https://konydev.itch.io/cheese-quest">Cheese Quest by KonyDev</a></iframe>
+
+    <p class="mt-10 text-sm text-neutral-500">Last updated: 11.22.2026</p>
+</BaseLayout>

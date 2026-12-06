@@ -1,0 +1,49 @@
+---
+import CopyCommandSection from "../../../components/CopyCommandSection.astro";
+import RepoLayout from "../../../layouts/RepoLayout.astro";
+---
+
+<RepoLayout repoName="subscription-tracker">
+    <p>
+        A simple subscription tracking service built with Node.js and Express.
+        It allows users to manage their subscriptions, receive reminder emails
+        before renewals, and get notifications when a subscription is cancelled.
+    </p>
+
+    <h2>Features</h2>
+    <ul>
+        <li>Track and manage user subscriptions</li>
+        <li>Automated email reminders before subscription renewals</li>
+        <li>Email notifications on subscription creation and cancellation</li>
+        <li>Workflow automation using Upstash Workflow and QStash</li>
+        <li>API documentation available via Swagger</li>
+    </ul>
+
+    <h2>Getting Started</h2>
+    <ol>
+        <li>
+            Clone the repository using the command below:
+            <br />
+            <CopyCommandSection command="git clone https://github.com/KonyD/subscription-tracker.git" />
+        </li>
+        <li>
+            Install dependencies with{" "}
+            <CopyCommandSection command="npm install" inline />
+        </li>
+        <li>Set up your environment variables</li>
+        <li>
+            Start the server with{" "}
+            <CopyCommandSection command="npm start" inline />
+        </li>
+        <li>
+            To refresh the server on change, use{" "}
+            <CopyCommandSection command="npm run dev" inline />
+        </li>
+        <li>
+            To run QStash server locally, use{" "}
+            <CopyCommandSection command="npm run qstash" inline />
+        </li>
+    </ol>
+
+    <p class="mt-10 text-sm text-neutral-500">Last updated: 12.02.2026</p>
+</RepoLayout>

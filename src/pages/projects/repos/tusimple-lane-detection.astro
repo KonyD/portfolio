@@ -1,0 +1,53 @@
+---
+import RepoLayout from "../../../layouts/RepoLayout.astro";
+---
+
+<RepoLayout repoName="tusimple-lane-detection">
+    <p>
+        A semantic segmentation model built with TensorFlow and Keras to detect
+        road lane markings on the TuSimple dataset. Developed during my first
+        year preparing for Teknofest, the pipeline converts TuSimple JSON lane
+        coordinates into binary masks, trains a VGG16-UNet model using Dice
+        loss, and renders predicted lane overlays onto test driving video
+        sequences.
+    </p>
+
+    <h2>Tech Stack</h2>
+    <ul>
+        <li>
+            <strong>Framework:</strong> TensorFlow / Keras
+        </li>
+        <li>
+            <strong>Architecture:</strong> VGG16-UNet (ImageNet encoder with
+            custom ELU + BatchNorm decoder)
+        </li>
+        <li>
+            <strong>Dataset:</strong> TuSimple Lane Detection Dataset
+        </li>
+        <li>
+            <strong>Processing &amp; Video:</strong> OpenCV, NumPy, Pandas,
+            scikit-learn
+        </li>
+    </ul>
+
+    <h2>Pipeline Highlights</h2>
+    <ul>
+        <li>
+            <strong>Mask Generation:</strong> Parses TuSimple JSON annotations
+            and draws polyline lane masks with OpenCV.
+        </li>
+        <li>
+            <strong>Preprocessing:</strong> Resizes frames to{" "}
+            <code>224×224</code>, normalizes pixel values, and applies a 3×3
+            sharpening convolution filter.
+        </li>
+        <li>
+            <strong>Training:</strong> Uses a 90/10 train-test split, Adam
+            optimizer, Dice loss, EarlyStopping, and ModelCheckpoint.
+        </li>
+        <li>
+            <strong>Video Inference:</strong> Blends predicted yellow lane masks
+            onto sequential test frames at 12 FPS using OpenCV.
+        </li>
+    </ul>
+</RepoLayout>

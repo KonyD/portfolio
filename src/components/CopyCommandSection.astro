@@ -1,0 +1,47 @@
+---
+import { CopyIcon } from "@lucide/astro";
+
+interface Props {
+    command: string;
+    inline?: boolean;
+}
+
+const { command, inline = false } = Astro.props;
+---
+
+<span
+    class:list={[
+        "not-prose inline-flex items-center justify-between border border-gray-800 bg-white text-gray-800 font-mono w-fit max-w-full align-middle",
+        inline
+            ? "gap-2 text-xs px-2 py-0.5 rounded mx-0.5"
+            : "gap-4 text-sm px-3 py-2 rounded-md my-2",
+    ]}
+>
+    <span class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+        {!inline && <span class="select-none text-gray-400">$</span>}
+        <span>{command}</span>
+    </span>
+    <button
+        type="button"
+        data-copy-btn
+        data-command={command}
+        aria-label="Copy command"
+        class:list={[
+            "relative flex items-center justify-center shrink-0 text-gray-800 cursor-pointer hover:text-gray-400 duration-200",
+            inline ? "w-3.5 h-3.5" : "w-5 h-5",
+        ]}
+    >
+        <span data-icon-copy class="flex">
+            <CopyIcon class="w-full h-full" />
+        </span>
+    </button>
+</span>
+
+<script>
+    document.querySelectorAll("[data-copy-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const cmd = btn.getAttribute("data-command");
+            if (cmd) navigator.clipboard.writeText(cmd);
+        });
+    });
+</script>
