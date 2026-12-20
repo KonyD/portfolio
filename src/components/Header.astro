@@ -1,4 +1,7 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getDict, getLocalizedUrls, type Lang } from "@/i18n/ui";
+
 const pathname = new URL(Astro.request.url).pathname;
 const currentPath = pathname.replace(/\/$/, "");
 const navBase =
@@ -6,6 +9,9 @@ const navBase =
 const navActive = "text-orange-600 border-b-2 border-orange-500";
 const navInactive =
     "text-slate-600 hover:text-orange-500 border-b-2 border-transparent";
+const lang = (Astro.currentLocale ?? "en") as Lang;
+const t = getDict(lang).nav;
+const { enUrl, trUrl } = getLocalizedUrls(Astro.url.pathname);
 ---
 
 <header class="relative w-full border-b bg-gradient-to-b from-amber-400 via-amber-500 to-amber-600 shadow-xl">
@@ -43,14 +49,14 @@ const navInactive =
                 href="/portfolio"
                 class={`${navBase} ${currentPath === "" ? navActive : navInactive}`}
             >
-                Home
+                {t.home}
             </a>
 
             <a
                 href="/portfolio/certificates"
                 class={`${navBase} ${currentPath === "/portfolio/certificates" ? navActive : navInactive}`}
             >
-                Certificates
+                {t.certificates}
             </a>
 
             <!-- Projects Dropdown -->
@@ -59,7 +65,7 @@ const navInactive =
                     type="button"
                     class={`${navBase} ${currentPath.startsWith("/portfolio/projects") ? navActive : navInactive}`}
                 >
-                    Projects
+                    {t.projects}
                 </button>
 
                 <div class="absolute left-0 top-full w-56 hidden group-hover:block group-focus-within:block z-50">
@@ -119,11 +125,43 @@ const navInactive =
                             href="https://github.com/KonyD?tab=repositories"
                             class="px-4 py-2 text-sm font-medium text-orange-600 hover:bg-slate-50 transition-colors flex justify-between items-center"
                         >
-                            View All Projects <span>&rarr;</span>
+                            {t.allProjects} <span>&rarr;</span>
                         </a>
                     </div>
                 </div>
             </div>
+
+            <!-- Language Switcher -->
+            <div class="ml-auto flex items-center gap-1 text-xs font-bold">
+                <a
+                    href={enUrl}
+                    data-lang-switch="en"
+                    aria-current={lang === "en" ? "true" : undefined}
+                    class={`px-2 py-1 rounded transition-colors ${lang === "en" ? "text-orange-600" : "text-slate-500 hover:text-orange-500"}`}
+                >
+                    EN
+                </a>
+                <span class="text-slate-300">|</span>
+                <a
+                    href={trUrl}
+                    data-lang-switch="tr"
+                    aria-current={lang === "tr" ? "true" : undefined}
+                    class={`px-2 py-1 rounded transition-colors ${lang === "tr" ? "text-orange-600" : "text-slate-500 hover:text-orange-500"}`}
+                >
+                    TR
+                </a>
+            </div>
         </nav>
     </div>
 </header>
+
+<script is:inline>
+    document.querySelectorAll("[data-lang-switch]").forEach((el) => {
+        el.addEventListener("click", () => {
+            const chosen = el.getAttribute("data-lang-switch");
+            try {
+                if (chosen) localStorage.setItem("lang", chosen);
+            } catch {}
+        });
+    });
+</script>
