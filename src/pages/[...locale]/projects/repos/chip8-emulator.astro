@@ -1,0 +1,191 @@
+---
+import RepoLayout from "@/layouts/RepoLayout.astro";
+import CopyCommandSection from "@/components/CopyCommandSection.astro";
+import { getDict, type Lang } from "@/i18n/ui";
+export { getLocalePaths as getStaticPaths } from "@/i18n/ui";
+
+const lang = (Astro.currentLocale ?? "en") as Lang;
+const t = getDict(lang).chip8;
+---
+
+<RepoLayout repoName="chip8-emulator">
+    <div class="clearfix">
+        <div class="not-prose grid grid-cols-2 sm:grid-cols-1 gap-3 sm:float-right sm:w-64 sm:ml-6 mb-4">
+            <img
+                src="/portfolio/screenshots/chip8-emu/brix.png"
+                alt="CHIP-8 Brix gameplay screenshot"
+                class="w-full rounded-lg border border-slate-200 shadow-md object-cover"
+            />
+            <img
+                src="/portfolio/screenshots/chip8-emu/ufo.png"
+                alt="CHIP-8 UFO gameplay screenshot"
+                class="w-full rounded-lg border border-slate-200 shadow-md object-cover"
+            />
+        </div>
+
+        <p class="mt-0">{t.intro}</p>
+
+        <h2>{t.quickStart}</h2>
+        <h3>{t.prerequisites}</h3>
+        <ol>
+            {t.prereqList.map((item) => (
+                <li>{item}</li>
+            ))}
+            <li>
+                <a
+                    href="https://github.com/jupiterrider/purego-sdl3/sdl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {t.sdlBinding}
+                </a>
+            </li>
+        </ol>
+
+        <h3>{t.buildRun}</h3>
+        <p class="mb-1">{t.cloneLabel}</p>
+        <CopyCommandSection command="git clone https://github.com/KonyD/chip8-emulator.git && cd chip8-emulator" />
+
+        <p class="mt-4 mb-1">{t.runDirectLabel}</p>
+        <CopyCommandSection command='go run . name="games/UFO [Lutz V, 1992].ch8"' />
+
+        <p class="mt-4 mb-1">{t.buildLabel}</p>
+        <div class="flex flex-col">
+            <CopyCommandSection command="go build -o chip8" />
+            <CopyCommandSection command='./chip8 name="games/UFO [Lutz V, 1992].ch8"' />
+        </div>
+
+        <p class="mt-3" set:html={t.romsNote} />
+
+        <!-- Controls Section -->
+        <h2>{t.controls}</h2>
+
+        <div class="not-prose grid grid-cols-1 sm:grid-cols-2 gap-6 my-4 max-w-md">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                    {t.chip8Keypad}
+                </p>
+                <div class="grid grid-cols-4 gap-1.5 font-mono text-sm font-semibold text-center">
+                    {[
+                        "1",
+                        "2",
+                        "3",
+                        "C",
+                        "4",
+                        "5",
+                        "6",
+                        "D",
+                        "7",
+                        "8",
+                        "9",
+                        "E",
+                        "A",
+                        "0",
+                        "B",
+                        "F",
+                    ].map((key) => (
+                        <div class="py-2 bg-slate-100 border border-slate-300 rounded text-slate-700">
+                            {key}
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                    {t.mappedKeys}
+                </p>
+                <div class="grid grid-cols-4 gap-1.5 font-mono text-sm font-semibold text-center">
+                    {[
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "Q",
+                        "W",
+                        "E",
+                        "R",
+                        "A",
+                        "S",
+                        "D",
+                        "F",
+                        "Z",
+                        "X",
+                        "C",
+                        "V",
+                    ].map((key) => (
+                        <div class="py-2 bg-white border border-slate-300 rounded shadow-2xs text-slate-900">
+                            {key}
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+
+        <h3>{t.shortcutsTitle}</h3>
+        <ul>
+            {t.shortcuts.map((s) => (
+                <li>
+                    <kbd>{s.key}</kbd> — {s.desc}
+                </li>
+            ))}
+        </ul>
+
+        <!-- Configuration Section -->
+        <h2>{t.configTitle}</h2>
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        {t.tableHeaders.map((header) => (
+                            <th>{header}</th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {t.configs.map((row) => (
+                        <tr>
+                            <td>
+                                <code>{row.param}</code>
+                            </td>
+                            <td>
+                                <code>{row.type}</code>
+                            </td>
+                            <td>
+                                <code>{row.def}</code>
+                            </td>
+                            <td set:html={row.desc} />
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ROMs Used Section -->
+        <h2>{t.romsUsed}</h2>
+        <ul>
+            <li>
+                <strong>{t.testRomsLabel}</strong>{" "}
+                <a
+                    href="https://github.com/Timendus/chip8-test-suite"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Timendus/chip8-test-suite
+                </a>
+            </li>
+            <li>
+                <strong>{t.gamesLabel}</strong>{" "}
+                <a
+                    href="https://github.com/kripod/chip8-roms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    kripod/chip8-roms
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <p class="mt-10 text-sm text-neutral-500">{t.lastUpdated}</p>
+</RepoLayout>

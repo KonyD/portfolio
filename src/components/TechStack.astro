@@ -58,11 +58,15 @@ const techStack = {
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
     },
 } satisfies Record<string, TechItem>;
+
+import { getDict, type Lang } from "@/i18n/ui";
+const lang = (Astro.currentLocale ?? "en") as Lang;
+const t = getDict(lang).home;
 ---
 
 <div class="mt-12">
     <h2 class="font-extrabold text-lg text-slate-800 drop-shadow-sm mb-6 items-center gap-3">
-        Tech Stack
+        {t.techStack}
     </h2>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
         {Object.values(techStack).map((tech) => (

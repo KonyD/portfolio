@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import { Star, GitFork } from "@lucide/astro";
+import { type Lang } from "@/i18n/ui";
 
 interface Props {
     repoName: string;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { repoName, title } = Astro.props;
+const lang = (Astro.currentLocale ?? "en") as Lang;
 const repoPath = `KonyD/${repoName}`;
 
 const apiResponse = await fetch(`https://api.github.com/repos/${repoPath}`);

@@ -1,0 +1,28 @@
+---
+import RepoLayout from "@/layouts/RepoLayout.astro";
+import { getDict, type Lang } from "@/i18n/ui";
+export { getLocalePaths as getStaticPaths } from "@/i18n/ui";
+
+const lang = (Astro.currentLocale ?? "en") as Lang;
+const t = getDict(lang).actionRpgTemplate;
+---
+
+<RepoLayout repoName="action-rpg-template">
+    <p>{t.intro}</p>
+
+    <h2 class="text-lg font-extrabold">{t.assetsTitle}</h2>
+    <ul class="list-disc">
+        {t.assets.map((asset) => (
+            <li>
+                <a
+                    class="underline text-cyan-500 hover:no-underline"
+                    href={asset.href}
+                >
+                    {asset.label}
+                </a>
+            </li>
+        ))}
+    </ul>
+
+    <p class="mt-10 text-sm text-neutral-500">{t.lastUpdated}</p>
+</RepoLayout>

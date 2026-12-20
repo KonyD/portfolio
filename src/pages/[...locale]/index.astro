@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import TechStack from "@/components/TechStack.astro";
+import ContributionGraph from "@/components/ContributionGraph.astro";
+export { getLocalePaths as getStaticPaths } from "@/i18n/ui";
+import { getDict, type Lang } from "@/i18n/ui";
+
+const pageTitle = "Home Page";
+const lang = (Astro.currentLocale ?? "en") as Lang;
+const t = getDict(lang).home;
+const age = calculateAge();
+
+function calculateAge(): number {
+    const birthDate = new Date("2006-09-18");
+    const today = new Date();
+
+    let years = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    const dayDiff = today.getDate() - birthDate.getDate();
+
+    if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        years--;
+    }
+
+    return years;
+}
+---
+
+<BaseLayout title={pageTitle}>
+    <div class="max-w-4xl">
+        <h1 class="font-extrabold text-xl text-slate-800 drop-shadow-sm mb-4">
+            {t.greeting}
+        </h1>
+
+        <div class="text-base text-slate-700 leading-relaxed space-y-4">
+            {t.bio.map((paragraph) => (
+                <p set:html={paragraph.replace("{age}", String(age))} />
+            ))}
+        </div>
+    </div>
+
+    <ContributionGraph />
+
+    <TechStack />
+</BaseLayout>

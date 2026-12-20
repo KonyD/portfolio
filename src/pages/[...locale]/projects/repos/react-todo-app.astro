@@ -1,0 +1,60 @@
+---
+import RepoLayout from "@/layouts/RepoLayout.astro";
+import CopyCommandSection from "@/components/CopyCommandSection.astro";
+import { getDict, type Lang } from "@/i18n/ui";
+export { getLocalePaths as getStaticPaths } from "@/i18n/ui";
+
+const lang = (Astro.currentLocale ?? "en") as Lang;
+const t = getDict(lang).reactTodoApp;
+---
+
+<RepoLayout repoName="react-todo-app">
+    <img
+        src="/portfolio/screenshots/react-todo-app/screenshot.png"
+        alt={t.imageAlt}
+        class="not-prose sm:float-right sm:w-64 sm:ml-6 w-full rounded-lg border border-slate-200 shadow-md object-cover"
+    />
+
+    <p>{t.intro}</p>
+
+    <h2>{t.featuresTitle}</h2>
+    <ol>
+        {t.features.map((feature) => (
+            <li set:html={feature} />
+        ))}
+    </ol>
+
+    <h2>{t.gettingStartedTitle}</h2>
+    <h3>{t.installationTitle}</h3>
+    <ol>
+        <li>
+            {t.cloneStep}
+            <br />
+            <CopyCommandSection command="git clone https://github.com/KonyD/react-todo-app.git" />
+        </li>
+        <li>
+            {t.navStep}
+            <br />
+            <CopyCommandSection command="cd react-todo-app" />
+        </li>
+        <li>
+            {t.installStep}
+            <br />
+            <CopyCommandSection command="npm install" />
+        </li>
+        <li>
+            {t.devStep}
+            <br />
+            <CopyCommandSection command="npm run dev" />
+        </li>
+    </ol>
+
+    <h2>{t.usageTitle}</h2>
+    <ul>
+        {t.usageItems.map((item) => (
+            <li>{item}</li>
+        ))}
+    </ul>
+
+    <p class="mt-10 text-sm text-neutral-500">{t.lastUpdated}</p>
+</RepoLayout>
